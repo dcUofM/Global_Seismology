@@ -15,7 +15,7 @@ from DcGsUofM import Herglotz_Wiechert as HW
 ### 1 FOR SIMPLE PLOT
 ### 2 FOR FANCY PLOT
 
-analysis = 0
+analysis = 2
 
 
 r0 = 6371  # Earth's radius in km
@@ -69,7 +69,11 @@ def main(analysis):
         case 2:
             # Fancy Plot Velocity vs. Depth
             depths, velocities = vel_prof()
-    
+            premr ,premv = np.loadtxt(
+                'prem.csv', skiprows=1, unpack=True)
+            
+            premr_r0 = r0 - premr
+            
             fig, ax = plt.subplots(figsize=(8, 6))
             ax.plot(
                 velocities,
@@ -131,6 +135,14 @@ def main(analysis):
                   fontweight="bold",
               )
             
+            ax.plot(premv, premr_r0,
+                color='green',      
+                marker='o',        
+                linestyle='--',    
+                linewidth=0.5,
+                label="PREM $V_p$",alpha=0.2)
+
+
             # Formatting
             ax.set_ylim(1680, -30)  # Invert y-axis with slight padding at top and bottom
             ax.set_xlim(5.5, 12.8)
@@ -139,6 +151,8 @@ def main(analysis):
             ax.set_title(
                 "Herglotz-Wiechert Velocity-Depth Profile", fontsize=13, fontweight="bold"
             )
+            ax.legend(loc='best') 
+
             ax.grid(True, linestyle=":", alpha=0.5)
             plt.tight_layout()
             plt.show()
