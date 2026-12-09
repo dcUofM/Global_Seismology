@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title> Peak to Peak amplitude Viewer (16 traces)</title>
+            <style>
+                body {
+                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                    background: #121212;
+                    color: #e0e0e0;
+                    margin: 0;
+                    padding: 20px;
+                }
+                header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 20px;
+                    border-bottom: 1px solid #333;
+                    padding-bottom: 10px;
+                }
+                input {
+                    padding: 8px 12px;
+                    font-size: 14px;
+                    border-radius: 6px;
+                    border: 1px solid #444;
+                    background: #1e1e1e;
+                    color: #fff;
+                    width: 260px;
+                }
+                .grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+                    gap: 16px;
+                }
+                .card {
+                    background: #1e1e1e;
+                    border: 1px solid #333;
+                    border-radius: 8px;
+                    padding: 10px;
+                    transition: border-color 0.2s;
+                }
+                .card:hover { border-color: #ff5252; }
+                .title {
+                    font-size: 13px;
+                    font-family: monospace;
+                    margin-bottom: 8px;
+                    color: #bbb;
+                }
+                img {
+                    width: 100%;
+                    height: auto;
+                    border-radius: 4px;
+                    background: #fff;
+                }
+            </style>
+        </head>
+        <body>
+            <header>
+                <h2>Peak to Peak amplitude Viewer (16 plots)</h2>
+                <input type="text" id="filter" placeholder="Filter by station or filename..." onkeyup="filterCards()">
+            </header>
+            <div class="grid" id="grid">
+                <div class="card">
+                <div class="title">amp_MX.CCIG..BHE.png</div>
+                <a href="./amp_MX.CCIG..BHE.png" target="_blank">
+                    <img src="./amp_MX.CCIG..BHE.png" alt="amp_MX.CCIG..BHE.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_MX.CCIG..BHN.png</div>
+                <a href="./amp_MX.CCIG..BHN.png" target="_blank">
+                    <img src="./amp_MX.CCIG..BHN.png" alt="amp_MX.CCIG..BHN.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.ARTIL.00.HHE.png</div>
+                <a href="./amp_SV.ARTIL.00.HHE.png" target="_blank">
+                    <img src="./amp_SV.ARTIL.00.HHE.png" alt="amp_SV.ARTIL.00.HHE.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.ARTIL.00.HHN.png</div>
+                <a href="./amp_SV.ARTIL.00.HHN.png" target="_blank">
+                    <img src="./amp_SV.ARTIL.00.HHN.png" alt="amp_SV.ARTIL.00.HHN.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.CEVE..EHE.png</div>
+                <a href="./amp_SV.CEVE..EHE.png" target="_blank">
+                    <img src="./amp_SV.CEVE..EHE.png" alt="amp_SV.CEVE..EHE.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.CEVE..EHN.png</div>
+                <a href="./amp_SV.CEVE..EHN.png" target="_blank">
+                    <img src="./amp_SV.CEVE..EHN.png" alt="amp_SV.CEVE..EHN.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.MTO3..HHE.png</div>
+                <a href="./amp_SV.MTO3..HHE.png" target="_blank">
+                    <img src="./amp_SV.MTO3..HHE.png" alt="amp_SV.MTO3..HHE.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.MTO3..HHN.png</div>
+                <a href="./amp_SV.MTO3..HHN.png" target="_blank">
+                    <img src="./amp_SV.MTO3..HHN.png" alt="amp_SV.MTO3..HHN.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.NUBE..HHE.png</div>
+                <a href="./amp_SV.NUBE..HHE.png" target="_blank">
+                    <img src="./amp_SV.NUBE..HHE.png" alt="amp_SV.NUBE..HHE.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.NUBE..HHN.png</div>
+                <a href="./amp_SV.NUBE..HHN.png" target="_blank">
+                    <img src="./amp_SV.NUBE..HHN.png" alt="amp_SV.NUBE..HHN.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.PACA..HHE.png</div>
+                <a href="./amp_SV.PACA..HHE.png" target="_blank">
+                    <img src="./amp_SV.PACA..HHE.png" alt="amp_SV.PACA..HHE.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.PACA..HHN.png</div>
+                <a href="./amp_SV.PACA..HHN.png" target="_blank">
+                    <img src="./amp_SV.PACA..HHN.png" alt="amp_SV.PACA..HHN.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.PMON..EHE.png</div>
+                <a href="./amp_SV.PMON..EHE.png" target="_blank">
+                    <img src="./amp_SV.PMON..EHE.png" alt="amp_SV.PMON..EHE.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.PMON..EHN.png</div>
+                <a href="./amp_SV.PMON..EHN.png" target="_blank">
+                    <img src="./amp_SV.PMON..EHN.png" alt="amp_SV.PMON..EHN.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.SLOR..EHE.png</div>
+                <a href="./amp_SV.SLOR..EHE.png" target="_blank">
+                    <img src="./amp_SV.SLOR..EHE.png" alt="amp_SV.SLOR..EHE.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">amp_SV.SLOR..EHN.png</div>
+                <a href="./amp_SV.SLOR..EHN.png" target="_blank">
+                    <img src="./amp_SV.SLOR..EHN.png" alt="amp_SV.SLOR..EHN.png" loading="lazy">
+                    </a>
+                </div>
+            </div>
+            <script>
+                function filterCards() {
+                    const query = document.getElementById('filter').value.toLowerCase();
+                    document.querySelectorAll('.card').forEach(card => {
+                        const text = card.querySelector('.title').textContent.toLowerCase();
+                        card.style.display = text.includes(query) ? '' : 'none';
+                    });
+                }
+            </script>
+        </body>
+        </html>
+        

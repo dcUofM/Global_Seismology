@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title> Picking Viewer (19 traces)</title>
+            <style>
+                body {
+                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                    background: #121212;
+                    color: #e0e0e0;
+                    margin: 0;
+                    padding: 20px;
+                }
+                header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 20px;
+                    border-bottom: 1px solid #333;
+                    padding-bottom: 10px;
+                }
+                input {
+                    padding: 8px 12px;
+                    font-size: 14px;
+                    border-radius: 6px;
+                    border: 1px solid #444;
+                    background: #1e1e1e;
+                    color: #fff;
+                    width: 260px;
+                }
+                .grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+                    gap: 16px;
+                }
+                .card {
+                    background: #1e1e1e;
+                    border: 1px solid #333;
+                    border-radius: 8px;
+                    padding: 10px;
+                    transition: border-color 0.2s;
+                }
+                .card:hover { border-color: #ff5252; }
+                .title {
+                    font-size: 13px;
+                    font-family: monospace;
+                    margin-bottom: 8px;
+                    color: #bbb;
+                }
+                img {
+                    width: 100%;
+                    height: auto;
+                    border-radius: 4px;
+                    background: #fff;
+                }
+            </style>
+        </head>
+        <body>
+            <header>
+                <h2>Picking Viewer (19 plots)</h2>
+                <input type="text" id="filter" placeholder="Filter by station or filename..." onkeyup="filterCards()">
+            </header>
+            <div class="grid" id="grid">
+                <div class="card">
+                <div class="title">MX.CCIG..BHZ_pick.png</div>
+                <a href="./MX.CCIG..BHZ_pick.png" target="_blank">
+                    <img src="./MX.CCIG..BHZ_pick.png" alt="MX.CCIG..BHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">MX.CMIG..BHZ_pick.png</div>
+                <a href="./MX.CMIG..BHZ_pick.png" target="_blank">
+                    <img src="./MX.CMIG..BHZ_pick.png" alt="MX.CMIG..BHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">MX.HUIG..BHZ_pick.png</div>
+                <a href="./MX.HUIG..BHZ_pick.png" target="_blank">
+                    <img src="./MX.HUIG..BHZ_pick.png" alt="MX.HUIG..BHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">MX.MYIG..BHZ_pick.png</div>
+                <a href="./MX.MYIG..BHZ_pick.png" target="_blank">
+                    <img src="./MX.MYIG..BHZ_pick.png" alt="MX.MYIG..BHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">MX.PCIG..BHZ_pick.png</div>
+                <a href="./MX.PCIG..BHZ_pick.png" target="_blank">
+                    <img src="./MX.PCIG..BHZ_pick.png" alt="MX.PCIG..BHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">MX.SCIG..BHZ_pick.png</div>
+                <a href="./MX.SCIG..BHZ_pick.png" target="_blank">
+                    <img src="./MX.SCIG..BHZ_pick.png" alt="MX.SCIG..BHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">MX.THIG..BHZ_pick.png</div>
+                <a href="./MX.THIG..BHZ_pick.png" target="_blank">
+                    <img src="./MX.THIG..BHZ_pick.png" alt="MX.THIG..BHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.ARTIL.00.HHZ_pick.png</div>
+                <a href="./SV.ARTIL.00.HHZ_pick.png" target="_blank">
+                    <img src="./SV.ARTIL.00.HHZ_pick.png" alt="SV.ARTIL.00.HHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.CEDA..HHZ_pick.png</div>
+                <a href="./SV.CEDA..HHZ_pick.png" target="_blank">
+                    <img src="./SV.CEDA..HHZ_pick.png" alt="SV.CEDA..HHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.CEVE..EHZ_pick.png</div>
+                <a href="./SV.CEVE..EHZ_pick.png" target="_blank">
+                    <img src="./SV.CEVE..EHZ_pick.png" alt="SV.CEVE..EHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.CNCH..HHZ_pick.png</div>
+                <a href="./SV.CNCH..HHZ_pick.png" target="_blank">
+                    <img src="./SV.CNCH..HHZ_pick.png" alt="SV.CNCH..HHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.MTO3..HHZ_pick.png</div>
+                <a href="./SV.MTO3..HHZ_pick.png" target="_blank">
+                    <img src="./SV.MTO3..HHZ_pick.png" alt="SV.MTO3..HHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.NUBE..HHZ_pick.png</div>
+                <a href="./SV.NUBE..HHZ_pick.png" target="_blank">
+                    <img src="./SV.NUBE..HHZ_pick.png" alt="SV.NUBE..HHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.P5NO..HHZ_pick.png</div>
+                <a href="./SV.P5NO..HHZ_pick.png" target="_blank">
+                    <img src="./SV.P5NO..HHZ_pick.png" alt="SV.P5NO..HHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.PACA..HHZ_pick.png</div>
+                <a href="./SV.PACA..HHZ_pick.png" target="_blank">
+                    <img src="./SV.PACA..HHZ_pick.png" alt="SV.PACA..HHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.PAVA..HHZ_pick.png</div>
+                <a href="./SV.PAVA..HHZ_pick.png" target="_blank">
+                    <img src="./SV.PAVA..HHZ_pick.png" alt="SV.PAVA..HHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.RANC..EHZ_pick.png</div>
+                <a href="./SV.RANC..EHZ_pick.png" target="_blank">
+                    <img src="./SV.RANC..EHZ_pick.png" alt="SV.RANC..EHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.TECD.00.EHZ_pick.png</div>
+                <a href="./SV.TECD.00.EHZ_pick.png" target="_blank">
+                    <img src="./SV.TECD.00.EHZ_pick.png" alt="SV.TECD.00.EHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+        <div class="card">
+                <div class="title">SV.VSM2.00.HHZ_pick.png</div>
+                <a href="./SV.VSM2.00.HHZ_pick.png" target="_blank">
+                    <img src="./SV.VSM2.00.HHZ_pick.png" alt="SV.VSM2.00.HHZ_pick.png" loading="lazy">
+                    </a>
+                </div>
+            </div>
+            <script>
+                function filterCards() {
+                    const query = document.getElementById('filter').value.toLowerCase();
+                    document.querySelectorAll('.card').forEach(card => {
+                        const text = card.querySelector('.title').textContent.toLowerCase();
+                        card.style.display = text.includes(query) ? '' : 'none';
+                    });
+                }
+            </script>
+        </body>
+        </html>
+        
